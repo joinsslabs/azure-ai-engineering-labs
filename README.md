@@ -85,10 +85,6 @@ Models, SDK versions and role names were checked against Microsoft's documentati
 
 - Raphael Gab-Momoh ([@raphgm](https://github.com/raphgm))
 
-## Credits
-
-The one-folder-per-module layout was inspired by [pramodbn27/cloud-projects](https://github.com/pramodbn27/cloud-projects), which covers Azure DevOps and AKS. The text and code here were written separately.
-
 ## License
 
 Released under the [MIT License](LICENSE).
