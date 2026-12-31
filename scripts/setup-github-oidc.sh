@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Create an Entra application that GitHub Actions can use without a stored secret.
-# Usage: scripts/setup-github-oidc.sh <resource-group> <owner/repo>
+# Usage: scripts/setup-github-oidc.sh <resource-group> <repository>
+# <repository> is owner@owner-id/repo@repo-id, or owner/repo if it was created before July 15, 2026.
 set -euo pipefail
-rg="${1:?Usage: scripts/setup-github-oidc.sh <resource-group> <owner/repo>}"
-repo="${2:?Usage: scripts/setup-github-oidc.sh <resource-group> <owner/repo>}"
-name="github-${repo//\//-}"
+rg="${1:?Usage: scripts/setup-github-oidc.sh <resource-group> <repository>}"
+repo="${2:?Usage: scripts/setup-github-oidc.sh <resource-group> <repository>}"
+name="github-${repo//[\/@]/-}"
 
 client_id="$(az ad app list --display-name "$name" --query '[0].appId' --output tsv)"
 if [[ -z "$client_id" ]]; then

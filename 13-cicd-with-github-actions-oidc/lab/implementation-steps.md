@@ -1,9 +1,13 @@
 # CI/CD with GitHub Actions and OIDC: Implementation Steps
 
 ## Step 1: Create the trust
+GitHub identifies a repository by name and ID, as in `octo-org@123456/octo-repo@456789`. Get yours with the [GitHub CLI](https://cli.github.com):
 ```bash
-scripts/setup-github-oidc.sh rg-ai-labs <owner>/<repo>
+REPO="$(gh api "repos/<owner>/<repo>" --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"')"
+echo "$REPO"
+scripts/setup-github-oidc.sh rg-ai-labs "$REPO"
 ```
+The IDs stop someone who later takes over the name from signing in. Repositories created before July 15, 2026 and not renamed or moved since use the older form: pass plain `<owner>/<repo>` for those.
 
 ## Step 2: Create the GitHub environment
 In the repository, go to **Settings > Environments**, create `production` and add yourself as a required reviewer. Add the four variables the script printed. Also add `ALLOWED_CLIENT_CIDR`, for example `203.0.113.7/32`. These are variables, not secrets.
