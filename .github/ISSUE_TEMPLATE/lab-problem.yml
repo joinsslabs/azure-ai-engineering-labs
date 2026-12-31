@@ -1,0 +1,25 @@
+name: Lab problem
+description: A step failed, or an instruction is wrong or unclear
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove keys, subscription and tenant IDs and personal data before you submit.
+  - type: input
+    id: step
+    attributes:
+      label: Module and step
+      placeholder: Module 05, step 2
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the command and the error message.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Region, operating system and Python version

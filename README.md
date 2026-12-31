@@ -81,6 +81,10 @@ The Python code is covered by offline tests and the Bicep templates compile. **T
 
 Models, SDK versions and role names were checked against Microsoft's documentation in December 2026. They change often, so module 01 starts by checking what your region offers.
 
+## Contributing
+
+This project is open source, and contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), or look at the [open issues](https://github.com/joinsslabs/azure-ai-engineering-labs/issues).
+
 ## Contributors
 
 - Raphael Gab-Momoh ([@raphgm](https://github.com/raphgm))
