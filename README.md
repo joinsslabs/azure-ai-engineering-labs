@@ -81,6 +81,10 @@ The Python code is covered by offline tests and the Bicep templates compile. **T
 
 Models, SDK versions and role names were checked against Microsoft's documentation in December 2026. They change often, so module 01 starts by checking what your region offers.
 
+## Contributors
+
+- Raphael Gab-Momoh ([@raphgm](https://github.com/raphgm))
+
 ## Credits
 
 The one-folder-per-module layout was inspired by [pramodbn27/cloud-projects](https://github.com/pramodbn27/cloud-projects), which covers Azure DevOps and AKS. The text and code here were written separately.
