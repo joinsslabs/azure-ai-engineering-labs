@@ -1,0 +1,12 @@
+{"question": "How many days of annual leave do full-time employees get?", "answerable": true, "source": "leave.md", "facts": ["25"]}
+{"question": "Can I keep unused holiday for next year?", "answerable": true, "source": "leave.md", "facts": ["5", "31 March"]}
+{"question": "How long is paid leave for a new parent?", "answerable": true, "source": "leave.md", "facts": ["18 weeks"]}
+{"question": "What is the daily limit for food on a business trip?", "answerable": true, "source": "expenses.md", "facts": ["60"]}
+{"question": "Who has to approve a 700 EUR expense?", "answerable": true, "source": "expenses.md", "facts": ["director"]}
+{"question": "My work laptop was stolen last night. How fast must I tell someone?", "answerable": true, "source": "it-security.md", "facts": ["1 hour"]}
+{"question": "Is MFA optional for contractors with an account?", "answerable": true, "source": "it-security.md", "facts": ["mandatory"]}
+{"question": "How long can I work from Spain this year?", "answerable": true, "source": "remote-work.md", "facts": ["20"]}
+{"question": "What is the home office equipment allowance?", "answerable": true, "source": "remote-work.md", "facts": ["400"]}
+{"question": "What was the company's revenue last year?", "answerable": false}
+{"question": "Which dental insurance provider do we use?", "answerable": false}
+{"question": "What is the CEO's salary?", "answerable": false}

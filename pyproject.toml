@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azure-ai-labs"
+version = "0.1.0"
+description = "Shared application code for the Azure AI Engineering Labs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=3.77,<4",
+  "azure-identity>=1.27,<2",
+  "azure-search-documents>=12.1,<13",
+  "azure-ai-documentintelligence>=1.0.2,<2",
+  "azure-ai-projects>=2.12,<3",
+  "azure-monitor-opentelemetry>=1.8,<2",
+  "fastapi>=0.170,<1",
+  "uvicorn>=0.58,<1",
+  "httpx>=0.29,<1",
+  "pydantic>=2.14,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

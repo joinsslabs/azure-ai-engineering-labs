@@ -1,0 +1,6 @@
+{
+  "retrieval_hit": 0.9,
+  "fact_match": 0.85,
+  "abstention": 0.9,
+  "groundedness": 0.9
+}

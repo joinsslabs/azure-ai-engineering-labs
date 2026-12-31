@@ -1,0 +1,30 @@
+<policies>
+    <inbound>
+        <base />
+        <!-- One budget per team. Low on purpose, so the lab can reach the limit. -->
+        <llm-token-limit counter-key="@(context.Subscription.Id)"
+                         tokens-per-minute="2000"
+                         token-quota="200000"
+                         token-quota-period="Daily"
+                         estimate-prompt-tokens="false"
+                         remaining-tokens-header-name="x-remaining-tokens"
+                         tokens-consumed-header-name="x-consumed-tokens" />
+        <llm-emit-token-metric namespace="llm-gateway">
+            <dimension name="Team" value="@(context.Subscription.Name)" />
+            <dimension name="Operation" value="@(context.Operation.Id)" />
+        </llm-emit-token-metric>
+        <set-backend-service backend-id="foundry" />
+        <!-- The caller's key stops here. The gateway calls the model with its own identity. -->
+        <set-header name="api-key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
